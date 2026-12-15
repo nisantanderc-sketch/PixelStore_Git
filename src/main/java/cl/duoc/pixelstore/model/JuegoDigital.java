@@ -8,11 +8,11 @@ public class JuegoDigital extends Videojuego {
     private static final double DESCUENTO_DIGITAL = 0.10;
     private static final double RECARGO_SUSCRIPCION = 2500;
 
-    // Atributos propios
+
     private double tamanoGb;
     private boolean requiereSuscripcion;
 
-    // Constructor
+
     public JuegoDigital(String codigo, String titulo, int anioLanzamiento, double precioBase,
                         EstadoVideojuego estado, Proveedor proveedor,
                         double tamanoGb, boolean requiereSuscripcion) {
@@ -21,7 +21,7 @@ public class JuegoDigital extends Videojuego {
         this.requiereSuscripcion = requiereSuscripcion;
     }
 
-    // Getters y Setters
+
     public double getTamanoGb() {
         return tamanoGb;
     }

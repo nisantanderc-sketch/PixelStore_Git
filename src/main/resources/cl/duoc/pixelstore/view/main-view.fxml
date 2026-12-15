@@ -25,7 +25,7 @@
 
     <HBox spacing="16" VBox.vgrow="ALWAYS">
 
-        <!-- Formulario izquierdo -->
+
         <VBox spacing="8" prefWidth="310" minWidth="310">
             <Label text="Datos del videojuego" styleClass="subtitulo"/>
             <GridPane hgap="10" vgap="7">
@@ -92,7 +92,7 @@
             </HBox>
         </VBox>
 
-        <!-- Tabla derecha -->
+
         <VBox spacing="8" HBox.hgrow="ALWAYS">
             <HBox spacing="8" alignment="CENTER_LEFT">
                 <Label text="Buscar:"/>
@@ -118,6 +118,6 @@
         </VBox>
     </HBox>
 
-    <!-- Área de mensajes -->
+
     <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
 </VBox>

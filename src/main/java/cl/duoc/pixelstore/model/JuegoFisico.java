@@ -9,11 +9,11 @@ public class JuegoFisico extends Videojuego {
     private static final double RECARGO_CAJA = 3500;
     private static final double DESCUENTO_SIN_CAJA = 2000;
 
-    // Atributos propios
+
     private String plataforma;
     private boolean cajaOriginal;
 
-    // Constructor
+
     public JuegoFisico(String codigo, String titulo, int anioLanzamiento, double precioBase,
                        EstadoVideojuego estado, Proveedor proveedor,
                        String plataforma, boolean cajaOriginal) {
@@ -22,7 +22,7 @@ public class JuegoFisico extends Videojuego {
         this.cajaOriginal = cajaOriginal;
     }
 
-    // Getters y Setters
+
     public String getPlataforma() {
         return plataforma;
     }

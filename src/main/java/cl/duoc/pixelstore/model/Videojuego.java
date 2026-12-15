@@ -2,12 +2,12 @@ package cl.duoc.pixelstore.model;
 
 public abstract class Videojuego implements Comercializable {
 
-    // Constantes de validación
+
     public static final int ANIO_MINIMO = 1980;
     public static final int ANIO_MAXIMO = 2026;
     public static final String PATRON_CODIGO = "^VID-\\d{4}$";
 
-    // Atributos comunes
+
     private String codigo;
     private String titulo;
     private int anioLanzamiento;
@@ -15,7 +15,6 @@ public abstract class Videojuego implements Comercializable {
     private EstadoVideojuego estado;
     private Proveedor proveedor;
 
-    // Constructor
     protected Videojuego(String codigo, String titulo, int anioLanzamiento,
                          double precioBase, EstadoVideojuego estado, Proveedor proveedor) {
         setCodigo(codigo);
@@ -26,7 +25,7 @@ public abstract class Videojuego implements Comercializable {
         setProveedor(proveedor);
     }
 
-    // Getters y Setters
+
     public String getCodigo() {
         return codigo;
     }
@@ -93,12 +92,12 @@ public abstract class Videojuego implements Comercializable {
         this.proveedor = proveedor;
     }
 
-    // Métodos abstractos para polimorfismo
+
     public abstract String getTipo();
 
     public abstract double calcularPrecioFinal();
 
-    // Sobrecarga de método (aplicar un descuento porcentual opcional)
+
     public double calcularPrecioFinal(double porcentajeDescuento) {
         if (porcentajeDescuento < 0 || porcentajeDescuento > 50) {
             throw new IllegalArgumentException("El descuento debe estar entre 0% y 50%.");

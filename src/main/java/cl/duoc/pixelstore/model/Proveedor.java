@@ -2,13 +2,13 @@ package cl.duoc.pixelstore.model;
 
 public class Proveedor {
 
-    // Atributos privados
+
     private int idProveedor;
     private String rut;
     private String nombre;
     private String telefono;
 
-    // Constructores
+
     public Proveedor(String rut, String nombre, String telefono) {
         setRut(rut);
         setNombre(nombre);
@@ -20,7 +20,7 @@ public class Proveedor {
         setIdProveedor(idProveedor);
     }
 
-    // Getters y Setters con validación
+
     public int getIdProveedor() {
         return idProveedor;
     }
