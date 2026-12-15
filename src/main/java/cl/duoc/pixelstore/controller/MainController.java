@@ -23,7 +23,7 @@ public class MainController {
     private final ProveedorRepository proveedorRepo = new ProveedorRepository(new ProveedorDAOImpl());
     private final ObservableList<Videojuego> datosTabla = FXCollections.observableArrayList();
 
-    // Componentes del formulario (izquierda)
+
     @FXML private ComboBox<String> cbTipo;
     @FXML private TextField txtCodigo;
     @FXML private TextField txtTitulo;
@@ -32,18 +32,18 @@ public class MainController {
     @FXML private ComboBox<Proveedor> cbProveedor;
     @FXML private ComboBox<EstadoVideojuego> cbEstado;
 
-    // Datos propios de Juego Físico
+
     @FXML private ComboBox<String> cbPlataforma;
     @FXML private CheckBox chkCajaOriginal;
 
-    // Datos propios de Juego Digital
+
     @FXML private TextField txtTamanoGb;
     @FXML private CheckBox chkSuscripcion;
 
     @FXML private Button btnRegistrar;
     @FXML private Button btnCancelar;
 
-    // Componentes de la tabla y búsqueda (derecha)
+
     @FXML private TextField txtBuscar;
     @FXML private TableView<Videojuego> tabla;
     @FXML private TableColumn<Videojuego, String> colCodigo;
@@ -54,7 +54,6 @@ public class MainController {
     @FXML private TableColumn<Videojuego, String> colEstado;
     @FXML private TableColumn<Videojuego, String> colPrecio;
 
-    // Mensaje inferior
     @FXML private Label lblMensaje;
 
     private Videojuego videojuegoEnEdicion;
@@ -78,7 +77,7 @@ public class MainController {
         tabla.setItems(datosTabla);
         tabla.setPlaceholder(new Label("No hay videojuegos registrados."));
 
-        // Búsqueda en tiempo real por código o proveedor
+
         txtBuscar.textProperty().addListener((obs, anterior, actual) -> filtrarTabla(actual));
 
         cargarProveedores();
