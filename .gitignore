@@ -1,0 +1,17 @@
+# Compilación y dependencias Maven
+target/
+*.class
+*.jar
+*.war
+
+# Archivos locales de IntelliJ IDEA
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/dataSources.local.xml
+*.iws
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
