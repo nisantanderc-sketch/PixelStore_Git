@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.pixelstore.controller.MainController"
+      spacing="12" prefWidth="1040" prefHeight="580" styleClass="fondo-principal">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Tienda de Videojuegos PixelStore — Registro de catálogo" styleClass="titulo"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Formulario izquierdo -->
+        <VBox spacing="8" prefWidth="310" minWidth="310">
+            <Label text="Datos del videojuego" styleClass="subtitulo"/>
+            <GridPane hgap="10" vgap="7">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="85"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Código" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="VID-1004" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Título" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTitulo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Año" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAnio" promptText="1980 - 2026" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Precio ($)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPrecio" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Proveedor" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbProveedor" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Estado" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbEstado" maxWidth="Infinity"
+                          GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos del juego físico" styleClass="subtitulo"/>
+            <GridPane hgap="10" vgap="7">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="85"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Plataforma" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbPlataforma" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+            <CheckBox fx:id="chkCajaOriginal" text="Incluye caja original (+$3.500)"/>
+
+            <Separator/>
+            <Label text="Datos del juego digital" styleClass="subtitulo"/>
+            <GridPane hgap="10" vgap="7">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="85"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Tamaño (GB)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTamanoGb" promptText="0.5 - 500" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+            <CheckBox fx:id="chkSuscripcion" text="Requiere suscripción (+$2.500)"/>
+
+            <Separator/>
+            <HBox spacing="8">
+                <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
+                        prefWidth="130" onAction="#onRegistrar"/>
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+            </HBox>
+        </VBox>
+
+        <!-- Tabla derecha -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar" promptText="Buscar por código o proveedor..." HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="82"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="65"/>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="195"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="135"/>
+                    <TableColumn fx:id="colProveedor" text="Proveedor" prefWidth="120"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="80"/>
+                    <TableColumn fx:id="colPrecio" text="Precio final" prefWidth="95"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Área de mensajes -->
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
